@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>About Us | Architectural Authority</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "tertiary": "#000000",
+                    "surface-container": "#eceef0",
+                    "surface-tint": "#565e74",
+                    "surface": "#f7f9fb",
+                    "on-tertiary-container": "#008cc7",
+                    "on-primary-fixed-variant": "#3f465c",
+                    "tertiary-fixed-dim": "#89ceff",
+                    "on-primary": "#ffffff",
+                    "on-secondary-fixed-variant": "#3a485c",
+                    "on-tertiary-fixed-variant": "#004c6e",
+                    "surface-container-highest": "#e0e3e5",
+                    "tertiary-container": "#001e2f",
+                    "on-primary-container": "#7c839b",
+                    "inverse-primary": "#bec6e0",
+                    "on-tertiary": "#ffffff",
+                    "inverse-on-surface": "#eff1f3",
+                    "on-error-container": "#93000a",
+                    "surface-dim": "#d8dadc",
+                    "on-surface-variant": "#45464d",
+                    "on-tertiary-fixed": "#001e2f",
+                    "secondary-fixed-dim": "#b9c7e0",
+                    "on-secondary-container": "#57657b",
+                    "error": "#ba1a1a",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed": "#d5e3fd",
+                    "primary-fixed-dim": "#bec6e0",
+                    "primary-container": "#131b2e",
+                    "outline-variant": "#c6c6cd",
+                    "on-background": "#191c1e",
+                    "surface-variant": "#e0e3e5",
+                    "primary": "#000000",
+                    "error-container": "#ffdad6",
+                    "secondary": "#515f74",
+                    "on-error": "#ffffff",
+                    "tertiary-fixed": "#c9e6ff",
+                    "secondary-container": "#d5e3fd",
+                    "primary-fixed": "#dae2fd",
+                    "surface-container-low": "#f2f4f6",
+                    "surface-bright": "#f7f9fb",
+                    "on-primary-fixed": "#131b2e",
+                    "on-secondary": "#ffffff",
+                    "on-secondary-fixed": "#0d1c2f",
+                    "background": "#f7f9fb",
+                    "surface-container-high": "#e6e8ea",
+                    "on-surface": "#191c1e",
+                    "outline": "#76777d",
+                    "inverse-surface": "#2d3133"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-background font-body selection:bg-secondary-fixed selection:text-on-secondary-fixed">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-slate-50/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center w-full px-8 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-black text-slate-900 tracking-tighter font-headline">
+                Architectural Authority
+            </div>
+<div class="hidden md:flex items-center space-x-10">
+<a class="text-slate-600 font-medium hover:text-blue-600 transition-colors duration-300 font-headline" href="#">Home</a>
+<a class="text-slate-600 font-medium hover:text-blue-600 transition-colors duration-300 font-headline" href="#">Services</a>
+<a class="text-blue-600 font-bold border-b-2 border-blue-600 pb-1 font-headline" href="#">About</a>
+<a class="text-slate-600 font-medium hover:text-blue-600 transition-colors duration-300 font-headline" href="#">Blog</a>
+</div>
+<button class="bg-primary text-on-primary px-6 py-2.5 rounded-xl font-headline font-bold tracking-tight scale-95 active:scale-90 transition-transform hover:bg-primary-container">
+                Get in Touch
+            </button>
+</div>
+</nav>
+<main class="pt-24 overflow-x-hidden">
+<!-- Hero Section: Vision -->
+<section class="relative px-8 py-24 md:py-32 max-w-7xl mx-auto">
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+<div class="lg:col-span-7">
+<span class="inline-block px-4 py-1.5 rounded-full bg-secondary-fixed text-on-secondary-fixed text-xs font-bold tracking-widest uppercase mb-6">Our Vision</span>
+<h1 class="text-5xl md:text-7xl font-headline font-extrabold tracking-tighter text-on-surface mb-8 leading-[1.1]">
+                        Designing the <span class="text-on-tertiary-container">Digital Architecture</span> of Tomorrow.
+                    </h1>
+<p class="text-xl text-on-surface-variant leading-relaxed max-w-2xl font-body">
+                        We don't just build websites; we engineer digital environments that command attention and foster trust through intentional design and strategic precision.
+                    </p>
+</div>
+<div class="lg:col-span-5 relative">
+<div class="aspect-square rounded-3xl overflow-hidden shadow-2xl rotate-3 bg-surface-container-highest">
+<img class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700" data-alt="modern minimalist architectural office space with glass walls and clean lines in soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRGylC477mPIDnxLWCouRoiOtIVU0w007SFndV6oBa6ZxU0EOASvpVLatzcNf_KoYo4OdzqTXxo-g2cEZ-2bvIlqeFJwiFGylShDIRZ7VcwOzqTWkjndUHS3YHvwG3AI_c4H9ng48YifyPJCwPaV46kDJr5ArgPde7iiu8yDeSPQ7lIUunoOHfnztOgyqL37zNVxl0KUzk_PE29Gi1SwSzi3LjBbPanIvbSK_U3n-MTx0__dk0bWdVn0ti95YGIek2kW7z-_zBzPDr"/>
+</div>
+<div class="absolute -bottom-6 -left-6 w-48 h-48 rounded-2xl overflow-hidden shadow-xl -rotate-6 hidden md:block">
+<img class="w-full h-full object-cover" data-alt="close up of premium architectural sketches and blueprint on a designer's desk with soft shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAhrJlMEsLQWNguxBAsDBCr49lATbYHnXCXZgSRKsDAchdZqxY31jwhJEfdn_MriynJA-O18Op9nEjTPGyH9QEhgl5h4KqsYlpRRs9p-MEp3KSkqhtJP8fsX3dhoQ1lqI_wHiHYDTpX_nh5Udc134v2Rk6Fd_bw1ErI_U7-OYG0fVjOx9ZaLHjV1qCujVHwyeqyCFnUeq8ZoNPt5NdoH4GKu3iOuIZTVBIak3B7zvhdAdveQookKtXSu32ej7JQtZS5yTe8YvzAbHv0"/>
+</div>
+</div>
+</div>
+</section>
+<!-- KPI / Stats Section -->
+<section class="bg-surface-container-low py-20 px-8">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+<div class="p-8 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10">
+<h3 class="text-5xl font-headline font-black text-on-surface mb-2">200+</h3>
+<p class="text-on-surface-variant font-label font-bold uppercase tracking-widest text-xs">Global Clients</p>
+</div>
+<div class="p-8 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10">
+<h3 class="text-5xl font-headline font-black text-on-tertiary-container mb-2">500%</h3>
+<p class="text-on-surface-variant font-label font-bold uppercase tracking-widest text-xs">Average ROI</p>
+</div>
+<div class="p-8 bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/10">
+<h3 class="text-5xl font-headline font-black text-on-surface mb-2">10+</h3>
+<p class="text-on-surface-variant font-label font-bold uppercase tracking-widest text-xs">Years Experience</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Expertise Section: Bento Grid -->
+<section class="px-8 py-32 max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+<div class="max-w-xl">
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tight text-on-surface mb-6">Our Expertise</h2>
+<p class="text-on-surface-variant text-lg">We merge architectural principles with digital execution to create authoritative brand identities.</p>
+</div>
+<div class="hidden md:block">
+<div class="w-16 h-1 bg-tertiary-fixed-dim"></div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- Large Card -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-3xl bg-primary-container p-12 text-on-primary">
+<div class="relative z-10 flex flex-col h-full justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl text-tertiary-fixed-dim mb-6" data-icon="architecture">architecture</span>
+<h3 class="text-3xl font-headline font-bold mb-4">Structural Identity</h3>
+<p class="text-on-primary-container max-w-md">The foundation of every brand. We build robust visual languages that stand the test of time and market shifts.</p>
+</div>
+<div class="mt-12">
+<button class="flex items-center gap-2 font-bold hover:gap-4 transition-all">
+                                Learn about our process <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="absolute top-0 right-0 w-1/2 h-full opacity-20 group-hover:scale-110 transition-transform duration-700">
+<img class="w-full h-full object-cover" data-alt="abstract vertical lines of a modern skyscraper reflecting blue sky and clouds" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB7XPXbMrvG8f1oV6NJcYC3pt-MKeu2EQ7Uey1QUVzGQUVprt9v5VV-i60a5LHGcrhV8aEHE4JFJM-Pml49fkRqH00uY_op_BB31Ok6mIhGsuNDMsXavAM1q2AUSxMxjxC9xFQ2tF4sh-TE4pSfkyG6ayKmqpKCFNDKAirQnqn92IZdk5vfr8Y8JuT-tSEuKZ6IbYpUj9ZsNV1hI8eoMANFumRZ4e-W_gu8dtHqKp1YjK1v4cmExmiayFLZudRLj3bP7nr6ZS3UpZ_S"/>
+</div>
+</div>
+<!-- Tall Card -->
+<div class="md:col-span-4 rounded-3xl bg-surface-container p-10 flex flex-col border border-outline-variant/10">
+<span class="material-symbols-outlined text-4xl text-on-tertiary-container mb-6" data-icon="monitoring">monitoring</span>
+<h3 class="text-2xl font-headline font-bold mb-4">Growth Dynamics</h3>
+<p class="text-on-surface-variant mb-auto">Data-driven strategies that scale presence while maintaining high-end brand integrity.</p>
+<div class="mt-8 pt-8 border-t border-outline-variant/20">
+<ul class="space-y-4">
+<li class="flex items-center gap-3 text-sm font-bold text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span> Performance Audit
+                            </li>
+<li class="flex items-center gap-3 text-sm font-bold text-on-surface">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary-fixed-dim"></span> Conversion Design
+                            </li>
+</ul>
+</div>
+</div>
+<!-- Square Card -->
+<div class="md:col-span-4 rounded-3xl bg-surface-container-lowest p-10 shadow-sm border border-outline-variant/10">
+<span class="material-symbols-outlined text-4xl text-on-tertiary-container mb-6" data-icon="token">token</span>
+<h3 class="text-2xl font-headline font-bold mb-4">Asset Curation</h3>
+<p class="text-on-surface-variant">High-fidelity content production including editorial photography and cinematic motion graphics.</p>
+</div>
+<!-- Wide Card -->
+<div class="md:col-span-8 group relative overflow-hidden rounded-3xl bg-white p-10 shadow-lg border border-outline-variant/10">
+<div class="grid md:grid-cols-2 gap-8 items-center">
+<div>
+<span class="material-symbols-outlined text-4xl text-on-tertiary-container mb-6" data-icon="language">language</span>
+<h3 class="text-2xl font-headline font-bold mb-4">Global Ecosystems</h3>
+<p class="text-on-surface-variant">Seamless multi-platform experiences designed for high-net-worth audiences and enterprise clients.</p>
+</div>
+<div class="relative aspect-video rounded-xl overflow-hidden shadow-sm">
+<img class="w-full h-full object-cover" data-alt="minimalist web design interface shown on a high-end laptop in a bright airy studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAa9AohrIkV9z9hlPe4rVYy2EbNixlAoZPvp-I9D4kDTZ9bkJT0-xUY2DKrFDz2tmJ-tt8l2zoZR1Uh_ErVrCxp8Dqe8d34RK13Q7HIWPeE9nynWAKXREv3xuRcDyQDo-6AcOJMn17Ol119g_y8cfrgAAVM46eEaTF1genfhqq1qqNKfZDgJcpS5eWw9-nfva9G0CruisIFsgyP6SWVq308nebtrZlM636yMjYjJSulr31KpBUF3KKQjBkPYFS8g9SYlxe0mJo0GQvx"/>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Team / Strategy Section -->
+<section class="py-32 bg-surface">
+<div class="max-w-7xl mx-auto px-8">
+<div class="mb-20 text-center">
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tight mb-6">Led by Visionaries</h2>
+<p class="text-on-surface-variant max-w-2xl mx-auto">Our leadership team brings together decades of experience across architecture, digital product design, and luxury marketing.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+<!-- Member 1 -->
+<div class="group">
+<div class="aspect-[4/5] rounded-2xl overflow-hidden mb-6 bg-surface-container-high relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="portrait of a male CEO in a minimalist navy suit looking confident in a sunlit modern office" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBnQoIldXlVfbXtEnWqPGUpSeulVrCeHGiWfkvlgR1xncukxlN5xFyvCvK309NIogO0ypOaLyhwvPlOBWZjaqCQQfBKpJq-YKqUFp29Rn-AnLtG5bQ6ve2fTCW3wl9LX90Mzvf9iFiCWwxPvVVTmJggmeLVIPLi0aN4s_JqCc7C6M-hadGWwwYm8GaF2HnZdGJzMzNUXauVVW_FXK29XwJ5fRLRwJpIgzkd4hhrRR-QMEnw-YjgVOGZDK-SZ2NjGxRRIzRr8LQI-1kG"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-on-primary font-bold tracking-widest text-xs uppercase">Founder / CEO</span>
+</div>
+</div>
+<h4 class="text-xl font-headline font-extrabold text-on-surface">Julian Vance</h4>
+<p class="text-on-surface-variant text-sm font-label uppercase tracking-wider mt-1">Chief Architect</p>
+</div>
+<!-- Member 2 -->
+<div class="group">
+<div class="aspect-[4/5] rounded-2xl overflow-hidden mb-6 bg-surface-container-high relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="professional woman in a white silk blouse with a sharp focused expression against a gray wall" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTP8MpWxZPoRnPyndu83-PqU1C65YOaLjpI4g8Y2HBaBSbibUDkkchilET1RYHq4Y8hdPrfUwGKl_BD_X8AdNct70CtfDJERO8xMo4_yLL8_QCs5j89FncdYXNWnRq_oXjK6C4N5fS0L-FKiEb9msjVnAgDEyJm2lpyQtXogXZhPIgzYzAufpWOfnF8F7KWlfHUnZrCBH_EVpEEoI1gqFDEZ_3jrK6MDLINLpFNCbgDCIz7U3HQDNGqK9D3lnrdsTQaRuu_60JoiLs"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-on-primary font-bold tracking-widest text-xs uppercase">Creative Director</span>
+</div>
+</div>
+<h4 class="text-xl font-headline font-extrabold text-on-surface">Elena Rossi</h4>
+<p class="text-on-surface-variant text-sm font-label uppercase tracking-wider mt-1">Visual Strategy</p>
+</div>
+<!-- Member 3 -->
+<div class="group">
+<div class="aspect-[4/5] rounded-2xl overflow-hidden mb-6 bg-surface-container-high relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="man in casual professional attire smiling warmly in a creative studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChL3phHjlq_wzWpZeSG52mwudFo1AGNuIJ9p3VGTRocSLz9L5zeCs2YrPla-1OU2Zfx_w3gn0c179c0_mqbv-UBMKqGn4aRT75f_ENpqtvPXpJD1W6ldUswUwTftRkHwQK2WsiwL4y3uTIxB7Mz3RvUeuCaO0YytpehFHSgox2PO_B4PM81nt2SthjxMd-GnxVFaNIk1LCft8gwYOq35d_HHzoIXL7-x2vWb8iXHca4LLblii9vVbYdNgqO0xdYyiE-lo48tl9ZOq5"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-on-primary font-bold tracking-widest text-xs uppercase">Head of Strategy</span>
+</div>
+</div>
+<h4 class="text-xl font-headline font-extrabold text-on-surface">Marcus Thorne</h4>
+<p class="text-on-surface-variant text-sm font-label uppercase tracking-wider mt-1">Growth Lead</p>
+</div>
+<!-- Member 4 -->
+<div class="group">
+<div class="aspect-[4/5] rounded-2xl overflow-hidden mb-6 bg-surface-container-high relative">
+<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="young woman with glasses looking at a screen in a bright office with green plants" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4s5wdvRLsQ_EE7ACPXZS2R7dldnOgNtoEPItwUSiwQrxWJ38oB4gl_f4V1orgzCQkfBMo8ESZY8EE0vF1L2JVFUe_DLng_lAqLJqyrTpc9vzEL7ImyHTH441Qo_P5XRxVwDrcd1DompNfD3PrKeyybPJq2yh0Z9teB2Thvz2Dfo0wGEUtC9fEQC6aPL1oM6Qm6zv-dp_XZsSHkq5Y0oWolFHX9O2TCYeMaJ5QpJ24mK5yf4mvRJoNxN4Cb32YJZh6wmw0n9sb6RsL"/>
+<div class="absolute inset-0 bg-primary/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+<span class="text-on-primary font-bold tracking-widest text-xs uppercase">Lead Developer</span>
+</div>
+</div>
+<h4 class="text-xl font-headline font-extrabold text-on-surface">Sarah Chen</h4>
+<p class="text-on-surface-variant text-sm font-label uppercase tracking-wider mt-1">Technical Architecture</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Achievement Section -->
+<section class="py-24 bg-surface-dim/30">
+<div class="max-w-7xl mx-auto px-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+<div>
+<h2 class="text-4xl md:text-5xl font-headline font-extrabold tracking-tight mb-8">Recognized Excellence</h2>
+<div class="space-y-8">
+<div class="flex items-start gap-6 group">
+<div class="w-14 h-14 shrink-0 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="workspace_premium">workspace_premium</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg mb-1">Webby Awards 2023</h4>
+<p class="text-on-surface-variant text-sm">Best Visual Design - Functional &amp; Aesthetics Category</p>
+</div>
+</div>
+<div class="flex items-start gap-6 group">
+<div class="w-14 h-14 shrink-0 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="military_tech">military_tech</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg mb-1">Awwwards SOTD</h4>
+<p class="text-on-surface-variant text-sm">Recognized for Innovation in Architectural Interface Design</p>
+</div>
+</div>
+<div class="flex items-start gap-6 group">
+<div class="w-14 h-14 shrink-0 rounded-xl bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="star">star</span>
+</div>
+<div>
+<h4 class="font-headline font-bold text-lg mb-1">Clutch Top Global Agency</h4>
+<p class="text-on-surface-variant text-sm">Ranked #1 for Strategic Branding in Digital Luxe</p>
+</div>
+</div>
+</div>
+</div>
+<div class="relative">
+<div class="bg-surface-container-lowest p-12 rounded-3xl shadow-2xl relative z-10">
+<blockquote class="text-2xl font-headline font-bold leading-tight italic text-on-surface mb-8">
+                                "The level of strategic depth Architectural Authority brought to our rebranding was transformative. They don't just design; they architect success."
+                            </blockquote>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 rounded-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="close up of a professional male face with warm lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDRxbr6KVE6veaFgWRCpoILpdNhQFQJ0AGgZQH7NFLjhBqnif-LfN6Uq6uYNvHLSClvGL8ZxNIR6F6ClZbba4EzLgMBX5GM9LTvonDzOypKRrcZObNLTB43OjcfRPHdHfhXA0KWiOdub5yDZQdlm68GYE98dH7tgoouehH1ilglOHEUIvph9nvV4hfGquQ6LAoUirW9sCNgn-D60KV0Baw4VcOtzrteHqcJlOQL3VAACuxVyEuo9JQGi6xbXOLVNeHuDpYM4XT3Ujzo"/>
+</div>
+<div>
+<p class="font-bold text-on-surface">David Hemmings</p>
+<p class="text-xs font-label uppercase tracking-widest text-on-surface-variant">Director, Avant-Garde Group</p>
+</div>
+</div>
+</div>
+<div class="absolute -top-12 -right-12 w-64 h-64 bg-tertiary-fixed-dim/20 rounded-full blur-3xl -z-0"></div>
+<div class="absolute -bottom-12 -left-12 w-64 h-64 bg-on-tertiary-container/10 rounded-full blur-3xl -z-0"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-32 px-8 overflow-hidden">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-16">
+<h2 class="text-4xl font-headline font-extrabold tracking-tight mb-4">Trusted by Market Leaders</h2>
+<div class="flex justify-center gap-12 grayscale opacity-40 py-8 overflow-x-auto no-scrollbar">
+<div class="text-2xl font-headline font-black tracking-tighter whitespace-nowrap">NEXUS CORP</div>
+<div class="text-2xl font-headline font-black tracking-tighter whitespace-nowrap">ALTUS DESIGN</div>
+<div class="text-2xl font-headline font-black tracking-tighter whitespace-nowrap">VELOCITY LTD</div>
+<div class="text-2xl font-headline font-black tracking-tighter whitespace-nowrap">PRISM MEDIA</div>
+<div class="text-2xl font-headline font-black tracking-tighter whitespace-nowrap">URBAN CORE</div>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<div class="p-10 bg-surface-container rounded-3xl flex flex-col justify-between">
+<p class="text-on-surface leading-relaxed mb-10 text-lg">"The team displayed an unparalleled ability to translate our complex vision into a seamless digital journey."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold text-sm">Sophia Wright</p>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest">CMO, Zenith Tech</p>
+</div>
+</div>
+</div>
+<div class="p-10 bg-surface-container-lowest rounded-3xl shadow-sm border border-outline-variant/10 flex flex-col justify-between">
+<p class="text-on-surface leading-relaxed mb-10 text-lg">"Exceeded all KPIs. Our online presence went from a generic template to an industry-leading masterpiece."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold text-sm">Thomas Reed</p>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest">Founder, Reed &amp; Co</p>
+</div>
+</div>
+</div>
+<div class="p-10 bg-surface-container rounded-3xl flex flex-col justify-between">
+<p class="text-on-surface leading-relaxed mb-10 text-lg">"Highly recommended for brands that value substance and aesthetic authority over trends."</p>
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-full bg-slate-200"></div>
+<div>
+<p class="font-bold text-sm">Linda Mercier</p>
+<p class="text-xs text-on-surface-variant uppercase tracking-widest">Partner, Maison Luxe</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-100 py-16 px-8 w-full">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+<div>
+<div class="text-lg font-black text-slate-900 tracking-tighter mb-6 font-headline">Architectural Authority</div>
+<p class="text-slate-500 font-body text-sm leading-relaxed mb-6">
+                    Defining the standards of digital excellence through intentional architecture and premium design execution.
+                </p>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-slate-400 hover:text-blue-600 cursor-pointer" data-icon="language">language</span>
+<span class="material-symbols-outlined text-slate-400 hover:text-blue-600 cursor-pointer" data-icon="share">share</span>
+</div>
+</div>
+<div>
+<h5 class="text-slate-900 font-bold mb-6 font-headline">Expertise</h5>
+<ul class="space-y-4">
+<li><a class="text-slate-500 font-body text-sm hover:text-slate-900 hover:underline underline-offset-4 transition-opacity" href="#">Services</a></li>
+<li><a class="text-slate-500 font-body text-sm hover:text-slate-900 hover:underline underline-offset-4 transition-opacity" href="#">Portfolio</a></li>
+<li><a class="text-slate-500 font-body text-sm hover:text-slate-900 hover:underline underline-offset-4 transition-opacity" href="#">Insights</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-slate-900 font-bold mb-6 font-headline">Company</h5>
+<ul class="space-y-4">
+<li><a class="text-blue-600 font-body text-sm" href="#">About Us</a></li>
+<li><a class="text-slate-500 font-body text-sm hover:text-slate-900 hover:underline underline-offset-4 transition-opacity" href="#">Careers</a></li>
+<li><a class="text-slate-500 font-body text-sm hover:text-slate-900 hover:underline underline-offset-4 transition-opacity" href="#">Contact</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-slate-900 font-bold mb-6 font-headline">Legal</h5>
+<ul class="space-y-4">
+<li><a class="text-slate-500 font-body text-sm hover:text-slate-900 hover:underline underline-offset-4 transition-opacity" href="#">Privacy Policy</a></li>
+<li><a class="text-slate-500 font-body text-sm hover:text-slate-900 hover:underline underline-offset-4 transition-opacity" href="#">Terms of Service</a></li>
+</ul>
+</div>
+</div>
+<div class="max-w-7xl mx-auto pt-16 mt-16 border-t border-slate-200">
+<p class="text-slate-500 text-sm text-center md:text-left">© 2024 Architectural Authority. All rights reserved.</p>
+</div>
+</footer>
+</body></html>

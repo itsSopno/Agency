@@ -1,1 +1,61 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap');
+
 @import "tailwindcss";
+
+:root {
+    /* Fonts */
+    --font-manrope: 'Manrope', sans-serif;
+    --font-inter: 'Inter', sans-serif;
+
+    /* Surfaces */
+    --surface: #f7f9fb;
+    --surface-container-lowest: #ffffff;
+    --surface-container: #eceef0;
+    --surface-container-high: #e6e8ea;
+    --surface-tint: #565e74;
+    --surface-dim: #e1e3e5;
+
+    /* Primaries & Action */
+    --primary: #000000;
+    --primary-container: #131b2e;
+    --secondary-container: #d5e3fd;
+    --on-secondary-container: #57657b;
+    --tertiary-container: #008cc7;
+    --tertiary-fixed-dim: #89ceff;
+    
+    /* Outlines & Utilities */
+    --outline-variant: #c6c6cd;
+    --on-surface: #191c1e;
+
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font-family: var(--font-inter);
+}
+
+body {
+    background-color: var(--surface);
+    color: var(--on-surface);
+    font-family: var(--font-inter);
+    -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6, .display-font {
+    font-family: var(--font-manrope);
+    letter-spacing: -0.02em;
+}
+
+/* Ambient Shadows & Glassmorphism */
+.shadow-ambient {
+    box-shadow: 0px 20px 40px rgba(25, 28, 30, 0.06);
+}
+
+.glass-panel {
+    background-color: rgba(255, 255, 255, 0.85); /* surface-container-lowest */
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+}
+
+/* Ghost Border */
+.border-ghost {
+    border: 1px solid rgba(198, 198, 205, 0.15); /* outline-variant at 15% */
+}

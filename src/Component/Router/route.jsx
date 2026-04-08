@@ -1,6 +1,15 @@
+/* eslint-disable react-refresh/only-export-components */
 import { createBrowserRouter } from "react-router-dom";
+import { lazy } from 'react';
 import App from '../../App.jsx'
-import { Home } from '../Home/home.jsx'
+
+const Home = lazy(() => import('../Home/home.jsx').then(module => ({ default: module.Home })));
+const About = lazy(() => import('../About/about.jsx'));
+const Services = lazy(() => import('../Services/services.jsx').then(module => ({ default: module.Services })));
+const Blog = lazy(() => import('../Blog/blog.jsx').then(module => ({ default: module.Blog })));
+const BlogPost = lazy(() => import('../Blog/BlogPost.jsx'));
+const Contact = lazy(() => import('../Contact/contact.jsx').then(module => ({ default: module.Contact })));
+
 const router = createBrowserRouter([
     {
         path: "/",
@@ -9,6 +18,26 @@ const router = createBrowserRouter([
             {
                 index: true,
                 element: <Home />
+            },
+            {
+                path: "about",
+                element: <About />
+            },
+            {
+                path: "services",
+                element: <Services />
+            },
+            {
+                path: "blog",
+                element: <Blog />
+            },
+            {
+                path: "blog/:slug",
+                element: <BlogPost />
+            },
+            {
+                path: "contact",
+                element: <Contact />
             }
         ]
     }
