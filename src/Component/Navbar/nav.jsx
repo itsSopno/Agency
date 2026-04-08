@@ -7,13 +7,6 @@ const Navbar = () => {
   const navRef = useRef(null);
   const menuRef = useRef(null);
 
-  // useEffect(() => {
-  //   // Entrance animation for the Navbar
-  //   gsap.from(navRef.current, 
-  //     { y: -50, duration: 1.2, ease: 'power4.out', delay: 0.2 }
-  //   );
-  // }, []);
-
   useEffect(() => {
     if (menuRef.current) {
       if (isOpen) {

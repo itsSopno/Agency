@@ -10,10 +10,7 @@ import {
     ShieldCheck, 
     DraftingCompass, 
     Users2, 
-    Star,
-    Globe,
-    Mail,
-    Network
+    Star
 } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -25,36 +22,32 @@ export const Home = () => {
         const ctx = gsap.context(() => {
             // Hero entrance
             gsap.from(".hero-reveal", {
-                y: 60,
+                y: 80,
                 opacity: 0,
-                duration: 1.2,
-                stagger: 0.1,
-                ease: 'power4.out',
+                duration: 1.4,
+                stagger: 0.15,
+                ease: 'expo.out', // More elegant easing
                 delay: 0.2
             });
 
-            // Section reveals
-            const sections = gsap.utils.toArray('.section-reveal');
-            sections.forEach(section => {
-                gsap.from(section, {
-                    y: 40,
-                    opacity: 0,
-                    duration: 1,
-                    ease: 'power3.out',
-                    scrollTrigger: {
-                        trigger: section,
-                        start: "top 85%",
-                    }
-                });
+            // Headline word-based reveal
+            gsap.from(".headline-word", {
+                y: 40,
+                opacity: 0,
+                duration: 1,
+                stagger: 0.05,
+                ease: 'power4.out',
+                delay: 0.4
             });
 
-            // Stats cards floating animation
+            // Stats cards floating animation (Refined)
             gsap.to(".stats-card", {
-                y: -10,
-                duration: 2,
+                y: -15,
+                rotation: 2,
+                duration: 2.5,
                 repeat: -1,
                 yoyo: true,
-                ease: "power1.inOut"
+                ease: "sine.inOut"
             });
         }, containerRef);
 
@@ -94,15 +87,22 @@ export const Home = () => {
         <div ref={containerRef} className="bg-[var(--surface)] overflow-x-hidden">
             
             {/* Hero Section */}
-            <section className="relative min-h-screen flex items-center pt-20 overflow-hidden px-6 md:px-10 lg:px-20">
+            <section className="hero-section relative min-h-screen flex items-center pt-20 overflow-hidden px-6 md:px-10 lg:px-20">
                 <div className="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                     <div className="lg:col-span-7 z-10">
                         <div className="hero-reveal inline-flex items-center px-4 py-1.5 rounded-full bg-[var(--secondary-container)] text-[var(--on-secondary-container)] text-xs font-bold tracking-widest uppercase mb-8">
                             Growth Oriented Agency
                         </div>
                         <h1 className="hero-reveal display-font font-extrabold text-6xl md:text-8xl text-[var(--primary)] leading-[1] tracking-tighter mb-8">
-                            Driving Growth Through <br />
-                            <span className="text-[var(--tertiary-container)]">Digital Excellence</span>
+                            {["Driving", "Growth", "Through"].map((word, i) => (
+                                <span key={i} className="headline-word inline-block mr-4">{word}</span>
+                            ))}
+                            <br />
+                            <span className="text-[var(--tertiary-container)]">
+                                {["Digital", "Excellence"].map((word, i) => (
+                                    <span key={i} className="headline-word inline-block mr-4">{word}</span>
+                                ))}
+                            </span>
                         </h1>
                         <p className="hero-reveal text-lg md:text-xl text-[var(--on-surface)] opacity-70 max-w-xl mb-12 leading-relaxed font-light">
                             We help brands scale with data-driven strategies and cutting-edge design. Experience the intersection of architectural precision and digital innovation.
@@ -121,7 +121,7 @@ export const Home = () => {
                     <div className="lg:col-span-5 relative h-[500px] lg:h-[700px] hidden lg:block hero-reveal">
                         <div className="absolute inset-0 bg-gradient-to-tr from-[var(--secondary-container)] to-transparent rounded-[3rem] transform rotate-3 opacity-20"></div>
                         <img 
-                            className="absolute inset-0 w-full h-full object-cover rounded-[3rem] shadow-ambient z-0 grayscale-[20%]" 
+                            className="hero-parallax absolute inset-0 w-full h-full object-cover rounded-[3rem] shadow-ambient z-0 grayscale-[20%]" 
                             src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmSTy5cA153-z96yQgr0P0rFeZb2HNTB_nptL0v9ZOail2L9vjnxIK7EMd7Yy1-cd2lRZpv9v_yw-weme2HB6rOj3UONEG3cQrkhUQ36CmJv9Vc8Fy3CPIRvuDt3UtOsGheuTFmzKW6_kINEHFwsOXTztru8D2xJKbgq8A1qIdpRWFn7lbNkeu-uADdpyonFx3Ue97w9Tgh63ElCViKzteT4xZmEqakpi75SiLBTlEf7ZIt0BU_s5nS4mWekC4r3cN88lug6KqIEUL" 
                             alt="Agency Workspace"
                         />
