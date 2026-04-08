@@ -40,6 +40,22 @@ export const Home = () => {
                 delay: 0.4
             });
 
+            // Section reveals with rising effect
+            const sections = gsap.utils.toArray('.section-reveal');
+            sections.forEach(section => {
+                gsap.from(section, {
+                    y: 60,
+                    opacity: 0,
+                    duration: 1.2,
+                    ease: 'power3.out',
+                    scrollTrigger: {
+                        trigger: section,
+                        start: "top 90%",
+                        toggleActions: "play none none reverse"
+                    }
+                });
+            });
+
             // Stats cards floating animation (Refined)
             gsap.to(".stats-card", {
                 y: -15,

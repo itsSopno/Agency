@@ -20,40 +20,42 @@ export const About = () => {
         const ctx = gsap.context(() => {
             // Hero entrance
             gsap.from(".hero-reveal", {
-                y: 60,
+                y: 80,
                 opacity: 0,
-                duration: 1.2,
-                stagger: 0.1,
-                ease: 'power4.out',
+                duration: 1.4,
+                stagger: 0.15,
+                ease: 'expo.out',
                 delay: 0.2
             });
 
-            // Section reveals
+            // Section reveals with rising effect
             const sections = gsap.utils.toArray('.section-reveal');
             sections.forEach(section => {
                 gsap.from(section, {
-                    y: 40,
+                    y: 60,
+                    scale: 0.98,
                     opacity: 0,
-                    duration: 1,
+                    duration: 1.2,
                     ease: 'power3.out',
                     scrollTrigger: {
                         trigger: section,
-                        start: "top 85%",
+                        start: "top 90%",
+                        toggleActions: "play none none reverse"
                     }
                 });
             });
 
-            // Parallax image wrapper
+            // Improved Parallax
             const parallaxImages = gsap.utils.toArray('.parallax-image');
             parallaxImages.forEach(img => {
                 gsap.to(img, {
-                    yPercent: 15,
+                    yPercent: 20,
                     ease: "none",
                     scrollTrigger: {
                         trigger: img.parentElement,
                         start: "top bottom",
                         end: "bottom top",
-                        scrub: true
+                        scrub: 1 // Adding a bit of smoothness to scrub
                     }
                 });
             });

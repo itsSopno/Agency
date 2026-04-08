@@ -8,13 +8,31 @@ const Navbar = () => {
   const menuRef = useRef(null);
 
   useEffect(() => {
-    if (menuRef.current) {
+    const ctx = gsap.context(() => {
       if (isOpen) {
-        gsap.to(menuRef.current, { x: 0, duration: 0.8, ease: 'power4.out' });
+        const tl = gsap.timeline();
+        tl.to(menuRef.current, { 
+          x: 0, 
+          duration: 0.8, 
+          ease: 'expo.out' 
+        })
+        .from(".mobile-link", {
+          y: 40,
+          opacity: 0,
+          duration: 0.6,
+          stagger: 0.1,
+          ease: 'power3.out'
+        }, "-=0.4");
       } else {
-        gsap.to(menuRef.current, { x: '100%', duration: 0.8, ease: 'power4.in' });
+        gsap.to(menuRef.current, { 
+          x: '100%', 
+          duration: 0.6, 
+          ease: 'power3.in' 
+        });
       }
-    }
+    });
+
+    return () => ctx.revert();
   }, [isOpen]);
 
   const menuItems = [
@@ -63,7 +81,7 @@ const Navbar = () => {
             key={item.name}
             to={item.path}
             onClick={() => setIsOpen(false)}
-            className="text-slate-900 text-5xl font-light tracking-tighter hover:italic transition-all block"
+            className="mobile-link text-slate-900 text-5xl font-light tracking-tighter hover:italic transition-all block"
           >
             {item.name}
           </Link>

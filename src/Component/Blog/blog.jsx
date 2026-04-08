@@ -25,9 +25,18 @@ export const Blog = () => {
                 opacity: 0,
                 duration: 0.8,
                 stagger: 0.1,
-                ease: 'power3.out'
+                ease: 'expo.out'
             });
         }, containerRef);
+        
+        // Refresh ScrollTrigger after content changes
+        setTimeout(() => {
+            if (typeof window !== 'undefined' && window.gsap) {
+                const { ScrollTrigger } = window.gsap;
+                if (ScrollTrigger) ScrollTrigger.refresh();
+            }
+        }, 100);
+
         return () => ctx.revert();
     }, [activeCategory, searchQuery]);
 

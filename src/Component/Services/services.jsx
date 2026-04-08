@@ -1,7 +1,10 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, BarChart3, Layout, Code2, Check, PenTool, ShieldCheck, Zap } from 'lucide-react';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const Services = () => {
     const containerRef = useRef(null);
@@ -11,49 +14,33 @@ export const Services = () => {
         const ctx = gsap.context(() => {
             // Entrance animation for header
             gsap.from(".reveal-text", {
-                y: 60,
+                y: 80,
                 opacity: 0,
-                duration: 1.2,
-                stagger: 0.1,
-                ease: 'power4.out',
+                duration: 1.4,
+                stagger: 0.15,
+                ease: 'expo.out',
                 delay: 0.2
             });
 
-            // Card entrance animations
+            // Card entrance animations with ScrollTrigger
             gsap.from(".service-card", {
-                y: 40,
+                y: 60,
+                scale: 0.98,
+                rotationX: 2,
                 opacity: 0,
-                duration: 1,
-                stagger: 0.15,
+                duration: 1.2,
+                stagger: 0.1,
                 ease: 'power3.out',
                 scrollTrigger: {
                     trigger: gridRef.current,
-                    start: "top 80%"
+                    start: "top 90%",
+                    toggleActions: "play none none reverse"
                 }
             });
         }, containerRef);
 
         return () => ctx.revert();
     }, []);
-
-    const services = [
-        { 
-            title: "Web Development", 
-            desc: "High-performance architecture built for scalability and modern web standards." 
-        },
-        { 
-            title: "SEO Strategy", 
-            desc: "Data-driven optimization to establish lasting authority and organic visibility." 
-        },
-        { 
-            title: "Online Advertising", 
-            desc: "Precision-targeted campaigns designed to maximize ROI and digital footprint." 
-        },
-        { 
-            title: "UI/UX Design", 
-            desc: "Premium, functional aesthetics crafted to elevate user trust and engagement." 
-        }
-    ];
 
     const pricing = [
         {

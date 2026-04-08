@@ -2,6 +2,19 @@
 
 @import "tailwindcss";
 
+html, body {
+  overflow-x: hidden;
+  background-color: var(--surface);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* GSAP/Animation Performance optimization */
+.section-reveal, .service-card, .hero-reveal, .grid-item {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
 :root {
     /* Fonts */
     --font-manrope: 'Manrope', sans-serif;

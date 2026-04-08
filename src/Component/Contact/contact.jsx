@@ -31,14 +31,15 @@ export const Contact = () => {
 
             // Grid items staggered reveal
             gsap.from(".grid-item", {
-                y: 40,
+                y: 60,
                 opacity: 0,
-                duration: 1,
-                stagger: 0.15,
+                duration: 1.2,
+                stagger: 0.1,
                 ease: 'power3.out',
                 scrollTrigger: {
                     trigger: ".grid-container",
-                    start: "top 80%",
+                    start: "top 90%",
+                    toggleActions: "play none none reverse"
                 }
             });
 

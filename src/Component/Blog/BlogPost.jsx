@@ -19,17 +19,19 @@ export const BlogPost = () => {
 
         const ctx = gsap.context(() => {
             gsap.from(".post-reveal", {
-                y: 40,
+                y: 60,
                 opacity: 0,
-                duration: 1,
-                stagger: 0.1,
-                ease: "power4.out"
+                duration: 1.4,
+                stagger: 0.15,
+                ease: "expo.out",
+                delay: 0.2
             });
             
             gsap.from(".hero-image", {
-                scale: 1.1,
+                scale: 1.2,
+                opacity: 0,
                 duration: 2,
-                ease: "power2.out"
+                ease: "expo.out"
             });
         }, containerRef);
         
