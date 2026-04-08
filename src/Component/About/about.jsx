@@ -13,7 +13,7 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-const About = () => {
+export const About = () => {
     const containerRef = useRef(null);
 
     useEffect(() => {
@@ -374,4 +374,4 @@ const About = () => {
     );
 };
 
-export default About;
+// export default About; // Removed for named export standardization

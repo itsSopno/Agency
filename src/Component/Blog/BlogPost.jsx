@@ -4,7 +4,7 @@ import gsap from 'gsap';
 import { ArrowLeft, Share2, Clock, Tag } from 'lucide-react';
 import { blogData } from './blogData';
 
-const BlogPost = () => {
+export const BlogPost = () => {
     const { slug } = useParams();
     const navigate = useNavigate();
     const containerRef = useRef(null);
@@ -133,4 +133,4 @@ const BlogPost = () => {
     );
 };
 
-export default BlogPost;
+// export default BlogPost; // Removed for named export standardization

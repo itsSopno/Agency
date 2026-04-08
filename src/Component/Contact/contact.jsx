@@ -13,7 +13,7 @@ import {
 
 gsap.registerPlugin(ScrollTrigger);
 
-const Contact = () => {
+export const Contact = () => {
     const containerRef = useRef(null);
     const [formStatus, setFormStatus] = useState('idle'); // idle, sending, success
 
