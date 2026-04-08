@@ -9,6 +9,9 @@ const Services = lazy(() => import('../Services/services.jsx').then(module => ({
 const Blog = lazy(() => import('../Blog/blog.jsx').then(module => ({ default: module.Blog })));
 const BlogPost = lazy(() => import('../Blog/BlogPost.jsx').then(module => ({ default: module.BlogPost })));
 const Contact = lazy(() => import('../Contact/contact.jsx').then(module => ({ default: module.Contact })));
+const PrivacyPolicy = lazy(() => import('../Legal/PrivacyPolicy.jsx'));
+const TermsOfService = lazy(() => import('../Legal/TermsOfService.jsx'));
+const RefundPolicy = lazy(() => import('../Legal/RefundPolicy.jsx'));
 
 const router = createBrowserRouter([
     {
@@ -38,6 +41,18 @@ const router = createBrowserRouter([
             {
                 path: "contact",
                 element: <Contact />
+            },
+            {
+                path: "privacy",
+                element: <PrivacyPolicy />
+            },
+            {
+                path: "terms",
+                element: <TermsOfService />
+            },
+            {
+                path: "refund",
+                element: <RefundPolicy />
             }
         ]
     }

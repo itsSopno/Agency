@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
+import LanguageSwitcher from '../UI/LanguageSwitcher';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -59,6 +60,7 @@ const Navbar = () => {
               {item.name}
             </Link>
           ))}
+          <LanguageSwitcher />
         </div>
 
         {/* Mobile Toggle Button */}

@@ -37,8 +37,9 @@ export const Footer = () => {
             <div className="max-w-7xl mx-auto mt-20 pt-8 border-t border-ghost flex flex-col md:flex-row justify-between items-center text-xs text-[var(--on-secondary-container)] tracking-widest uppercase">
                 <p>© 2026 Zorvayn. All rights reserved.</p>
                 <div className="flex gap-6 mt-4 md:mt-0">
-                    <a href="#" className="hover:text-black">Terms</a>
-                    <a href="#" className="hover:text-black">Privacy Policy</a>
+                    <Link to="/terms" className="hover:text-black">Terms</Link>
+                    <Link to="/privacy" className="hover:text-black">Privacy Policy</Link>
+                    <Link to="/refund" className="hover:text-black">Refund Policy</Link>
                 </div>
             </div>
         </footer>

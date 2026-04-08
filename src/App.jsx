@@ -1,4 +1,4 @@
-import { Suspense, useEffect } from 'react';
+import { Suspense, useEffect, useRef } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import Lenis from 'lenis';
 import gsap from 'gsap';
@@ -6,11 +6,14 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './App.css';
 import Navbar from './Component/Navbar/nav';
 import { Footer } from './Component/Footer/footer';
+import ScrollToTop from './Component/UI/ScrollToTop';
+import WhatsAppButton from './Component/UI/WhatsAppButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
 function App() {
   const location = useLocation();
+  const lenisRef = useRef(null);
   
   useEffect(() => {
     // Initialize Lenis with refined parameters
@@ -24,6 +27,8 @@ function App() {
       smoothTouch: false,
       touchMultiplier: 2,
     });
+
+    lenisRef.current = lenis;
 
     // Synchronize Lenis with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
@@ -39,13 +44,18 @@ function App() {
     return () => {
       gsap.ticker.remove(update);
       lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
 
   // Global Route-Change Handler
   useEffect(() => {
-    // Immediate scroll to top
-    window.scrollTo(0, 0);
+    // Perform scroll to top using Lenis if available, otherwise fallback to window
+    if (lenisRef.current) {
+        lenisRef.current.scrollTo(0, { immediate: true });
+    } else {
+        window.scrollTo(0, 0);
+    }
     
     // Kill all active triggers to prevent overlaps
     ScrollTrigger.getAll().forEach(t => t.kill());
@@ -76,6 +86,8 @@ function App() {
         </Suspense>
       </main>
       <Footer />
+      <ScrollToTop />
+      <WhatsAppButton />
     </div>
   );
 }

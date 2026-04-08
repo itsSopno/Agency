@@ -219,9 +219,9 @@ export const Home = () => {
                                 <p className="text-slate-500 text-lg font-light leading-relaxed mb-10">
                                     Precision-targeted campaigns designed to maximize ROI and capture high-intent audiences at the exact moment of decision.
                                 </p>
-                                <button className="bg-white text-[var(--primary)] px-8 py-4 rounded-2xl font-bold text-xs uppercase tracking-widest shadow-sm hover:shadow-md transition-shadow">
+                                <Link to="/services" className="bg-white text-[var(--primary)] px-8 py-4 rounded-2xl font-bold text-xs uppercase tracking-widest shadow-sm hover:shadow-md transition-shadow inline-block">
                                     View Ad Strategies
-                                </button>
+                                </Link>
                             </div>
                             <div className="relative h-64 lg:h-80 w-full overflow-hidden rounded-[2rem]">
                                 <img src="https://lh3.googleusercontent.com/aida-public/AB6AXuD2a5SVutdFEf2HtZ1A0pJuuf2YPQBQuS0NwzmFIsQ3BEn5yjZS-f5bwvK1F4YqtYTbgqhi-dvq9UY7nUPsPBsswcs1JABo4wZy4TagLGXwTK89yavx-sKhGeZfzK9lj55nQg-U8zyAXu_OpC0f6gJONApSGPC9hbOzbawoBoYefFVcMAu8dO6hKLd5bDZZVjXc-PNtwiOXeh0IFQI8Hp9J4M2B_YHRY5gi-Ma_dyObOufcKZyu-mTL3ff55Br3ZL9_SFouXDwufWXc" 
@@ -319,12 +319,12 @@ export const Home = () => {
                             Join the ranks of high-growth brands leveraging our architectural approach to digital dominance.
                         </p>
                         <div className="flex flex-col sm:flex-row justify-center gap-8">
-                            <button className="bg-[var(--tertiary-fixed-dim)] text-[var(--primary)] px-12 py-6 rounded-2xl font-black tracking-widest uppercase text-xs transition-transform hover:scale-105 shadow-2xl">
+                            <Link to="/contact" className="bg-[var(--tertiary-fixed-dim)] text-[var(--primary)] px-12 py-6 rounded-2xl font-black tracking-widest uppercase text-xs transition-transform hover:scale-105 shadow-2xl inline-block">
                                 Book Strategy Call
-                            </button>
-                            <button className="border-2 border-white/20 text-white px-12 py-6 rounded-2xl font-black tracking-widest uppercase text-xs hover:bg-white/5 transition-all">
+                            </Link>
+                            <Link to="/contact" className="border-2 border-white/20 text-white px-12 py-6 rounded-2xl font-black tracking-widest uppercase text-xs hover:bg-white/5 transition-all inline-block">
                                 Download Portfolio
-                            </button>
+                            </Link>
                         </div>
                     </div>
                 </div>
