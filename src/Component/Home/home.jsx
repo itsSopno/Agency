@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
+import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from 'react-router-dom';
@@ -18,35 +19,34 @@ gsap.registerPlugin(ScrollTrigger);
 export const Home = () => {
     const containerRef = useRef(null);
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Hero entrance
+    useGSAP(() => {
+        // Hero entrance
             gsap.from(".hero-reveal", {
                 y: 80,
                 opacity: 0,
-                duration: 1.4,
-                stagger: 0.15,
-                ease: 'expo.out', // More elegant easing
-                delay: 0.2
+                duration: 0.8,
+                stagger: 0.08,
+                ease: 'expo.out',
+                delay: 0.1
             });
 
             // Headline word-based reveal
             gsap.from(".headline-word", {
                 y: 40,
                 opacity: 0,
-                duration: 1,
+                duration: 0.6,
                 stagger: 0.05,
                 ease: 'power4.out',
-                delay: 0.4
+                delay: 0.2
             });
 
             // Section reveals with rising effect
             const sections = gsap.utils.toArray('.section-reveal');
             sections.forEach(section => {
                 gsap.from(section, {
-                    y: 60,
+                    y: 40,
                     opacity: 0,
-                    duration: 1.2,
+                    duration: 0.8,
                     ease: 'power3.out',
                     scrollTrigger: {
                         trigger: section,
@@ -65,10 +65,7 @@ export const Home = () => {
                 yoyo: true,
                 ease: "sine.inOut"
             });
-        }, containerRef);
-
-        return () => ctx.revert();
-    }, []);
+    }, { scope: containerRef });
 
     const logos = [
         "https://lh3.googleusercontent.com/aida-public/AB6AXuAQoBVG6PMk3TaErXVIRPi2sVsS-qJ2hFFjjRRaV9ZtvcZBDeSTxwn_Raw9I5HQ_H0Einwa7BmR1ZQC4cVMN5LI41Zqwl4GKJS9pzdNBGo7plJO6rSfCwZyXCXt4IcquKuyphdYfPBimMAIj-HKoseZwVRx9gCjDOnwBv65Q16fPBdnQ6nWoOQdM5Zkv6HHu5aGVjmhgVGvT-w2VAjEbKkM6OXAD4V1xyBQM6wDZlG7JwGtQp5q1TqpZ6oOhjXUrHXfvbSlHbWy6OHZ",

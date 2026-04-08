@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef, useEffect } from 'react';
+import { useGSAP } from '@gsap/react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ArrowLeft, Share2, Clock, Tag } from 'lucide-react';
@@ -11,33 +12,34 @@ export const BlogPost = () => {
     
     const post = blogData.find(p => p.slug === slug);
 
+    // Routing side effect
     useEffect(() => {
         if (!post) {
             navigate('/blog');
-            return;
+        } else {
+            window.scrollTo(0, 0);
         }
-
-        const ctx = gsap.context(() => {
-            gsap.from(".post-reveal", {
-                y: 60,
-                opacity: 0,
-                duration: 1.4,
-                stagger: 0.15,
-                ease: "expo.out",
-                delay: 0.2
-            });
-            
-            gsap.from(".hero-image", {
-                scale: 1.2,
-                opacity: 0,
-                duration: 2,
-                ease: "expo.out"
-            });
-        }, containerRef);
-        
-        window.scrollTo(0, 0);
-        return () => ctx.revert();
     }, [post, navigate]);
+
+    useGSAP(() => {
+        if (!post) return;
+
+        gsap.from(".post-reveal", {
+            y: 40,
+            opacity: 0,
+            duration: 0.8,
+            stagger: 0.08,
+            ease: "expo.out",
+            delay: 0.1
+        });
+        
+        gsap.from(".hero-image", {
+            scale: 1.1,
+            opacity: 0,
+            duration: 1.2,
+            ease: "expo.out"
+        });
+    }, { scope: containerRef, dependencies: [post] });
 
     if (!post) return null;
 

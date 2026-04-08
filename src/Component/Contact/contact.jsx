@@ -1,4 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useRef, useState } from 'react';
+import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { 
@@ -17,24 +18,23 @@ export const Contact = () => {
     const containerRef = useRef(null);
     const [formStatus, setFormStatus] = useState('idle'); // idle, sending, success
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Hero entrance
+    useGSAP(() => {
+        // Hero entrance
             gsap.from(".hero-reveal", {
                 y: 50,
                 opacity: 0,
-                duration: 1.2,
-                stagger: 0.1,
+                duration: 0.8,
+                stagger: 0.08,
                 ease: 'power4.out',
-                delay: 0.2
+                delay: 0.1
             });
 
             // Grid items staggered reveal
             gsap.from(".grid-item", {
-                y: 60,
+                y: 40,
                 opacity: 0,
-                duration: 1.2,
-                stagger: 0.1,
+                duration: 0.8,
+                stagger: 0.08,
                 ease: 'power3.out',
                 scrollTrigger: {
                     trigger: ".grid-container",
@@ -51,10 +51,7 @@ export const Contact = () => {
                 repeat: -1,
                 ease: "power2.out"
             });
-        }, containerRef);
-
-        return () => ctx.revert();
-    }, []);
+    }, { scope: containerRef });
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -203,7 +200,7 @@ export const Contact = () => {
                             <p className="text-white/60 mb-10 text-lg font-light leading-relaxed">
                                 Book a 30-minute introductory call to discuss your brand's digital evolution.
                             </p>
-                            <a className="inline-flex items-center gap-3 text-[var(--tertiary-fixed-dim)] font-black uppercase tracking-widest text-xs group/link transition-all" href="#">
+                            <a className="inline-flex items-center gap-3 text-[var(--tertiary-fixed-dim)] font-black uppercase tracking-widest text-xs group/link transition-all" href="mailto:hello@arch-auth.com?subject=Strategy%20Consultation">
                                 Schedule session
                                 <Calendar size={18} className="group-hover/link:translate-x-1 transition-transform" />
                             </a>

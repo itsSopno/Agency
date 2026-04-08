@@ -70,5 +70,114 @@ export const blogData = [
         excerpt: "How luxury hotel groups are leveraging off-site fabrication to reduce construction timelines by 40% without compromising on finishes.",
         image: "https://lh3.googleusercontent.com/aida-public/AB6AXuDG1dXyIieB6wPlkDUvKYgObS8k_kNr3Na7ZWn52RUiJHjiWCAATi_S_RSd3pNNp0Zi-U6NtVWKbcAp0F0z4vjEviK3qkXaPzouPh0-xnPNEyJOd9rawKH1WJadiZ4IudEv6egd9cf4xv0geGJUj2v2DaU6vuc1za7sO9Ik3W02lhjGhbdQnma-u2GauO9XTXteRek7PrkhamaqRmOuFs-FnryQRf73Uq9XZH5cwvPcRpysHsI97oR-woKamcG0I9GZSwxc3xYoO2tC",
         content: "Exploring off-site luxury fabrication..."
-    }
+    },
+    {
+        "slug": "biophilic-design-urban-resorts",
+        "title": "Biophilic Design: Integrating Nature into Urban Resorts",
+        "category": "Design",
+        "readTime": "8 min read",
+        "excerpt": "Analyzing how vertical gardens and natural light optimization increase guest wellness scores and property value.",
+        "image": "https://focities.com/wp-content/uploads/2025/01/S040_Courtyard_04-1440x810.jpg",
+        "content": "The intersection of horticulture and high-end hospitality..."
+    },
+    {
+        "slug": "ai-driven-revenue-management",
+        "title": "Predictive Analytics: The New Frontier of Revenue Management",
+        "category": "Technology",
+        "readTime": "12 min read",
+        "excerpt": "How AI-driven pricing engines are outperforming traditional yield management by predicting hyper-local demand shifts.",
+        "image": "https://revenue.ai/wp-content/uploads/2020/04/image-55.png",
+        "content": "Moving beyond historical data to real-time market sentiment..."
+    },
+    {
+        "slug": "circular-economy-hotel-operations",
+        "title": "Closing the Loop: Circular Economy in Large-Scale Hotels",
+        "category": "Sustainability",
+        "readTime": "9 min read",
+        "excerpt": "A deep dive into zero-waste procurement strategies that saved one global chain $4M in annual waste management costs.",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSwipsG5KnF6UAF6ZY2EJRzuUr3yBZx674bXQ&s",
+        "content": "Redefining the lifecycle of hotel linens and plastics..."
+    },
+    {
+        "slug": "contactless-guest-journey-evolution",
+        "title": "The Post-Digital Guest Journey: Beyond the Smartphone",
+        "category": "Strategy",
+        "readTime": "7 min read",
+        "excerpt": "Why the next phase of 'contactless' service involves biometric recognition rather than just mobile apps.",
+        "image": "https://www.cloudbeds.com/wp-content/uploads/2020/06/blog_contactless.webp",
+        "content": "Evaluating the friction-less entry systems of the future..."
+    },
+    {
+        "slug": "hyper-localization-luxury-branding",
+        "title": "Hyper-Localization: Scaling Authenticity in Global Brands",
+        "category": "Marketing",
+        "readTime": "11 min read",
+        "excerpt": "How 'cookie-cutter' luxury is dying in favor of neighborhood-specific aesthetics and locally sourced programming.",
+        "image": "https://media.licdn.com/dms/image/v2/D4D12AQELlodK5Y_IeQ/article-cover_image-shrink_720_1280/B4DZWadkrxHYAU-/0/1742053205238?e=2147483647&v=beta&t=ZlRp8pWY8Q7jpvS4YX9J2uIg-em3NoNvFQc475IMWGo",
+        "content": "Case studies of boutique sub-brands within major portfolios..."
+    },
+    {
+        "slug": "smart-room-iot-energy-efficiency",
+        "title": "IoT and the $0 Energy Room: Fiction or Future?",
+        "category": "Technology",
+        "readTime": "10 min read",
+        "excerpt": "Leveraging smart sensors and occupancy-linked HVAC systems to slash utility overheads by 30%.",
+        "image": "https://www.sm-asbestosremoval.co.uk/tenancy/assets/images/v2-16wyoj-evdah.jpg",
+        "content": "The hardware requirements for a truly intelligent room..."
+    },
+    {
+        "slug": "wellness-tourism-growth-2026",
+        "title": "The Wellness Pivot: Converting Spas into Longevity Centers",
+        "category": "Strategy",
+        "readTime": "13 min read",
+        "excerpt": "The shift from pampering to preventative medicine: How hotels are hiring doctors and biohackers.",
+        "image": "https://media.licdn.com/dms/image/v2/D4D12AQE4S2hUfMAPVQ/article-cover_image-shrink_720_1280/B4DZxKuW._I4AI-/0/1770780193567?e=2147483647&v=beta&t=R1VcIW_smcQ-5OCgo6Lh4oBEAppFwEWtCvFtFsd0nv8",
+        "content": "Investment trends in medical-grade wellness facilities..."
+    },
+    {
+        "slug": "repurposing-obsolete-office-space",
+        "title": "Adaptive Reuse: Converting Grade-A Offices into Lifestyle Hotels",
+        "category": "Real Estate",
+        "readTime": "15 min read",
+        "excerpt": "The architectural and zoning hurdles of turning empty city-center offices into vibrant mixed-use hospitality hubs.",
+        "image": "https://media.licdn.com/dms/image/v2/D4E12AQEdi6eZxay8TQ/article-cover_image-shrink_720_1280/article-cover_image-shrink_720_1280/0/1706799800291?e=2147483647&v=beta&t=TvuJjQ5_nMCYyXfLTNdEeVPQeo_0BOEedTjM5uq15cw",
+        "content": "Structural challenges of deep-floor-plate office conversions..."
+    },
+    {
+        "slug": "robotic-staff-augmentation-back-house",
+        "title": "Automating the Invisible: Robotics in Back-of-House Operations",
+        "category": "Operations",
+        "readTime": "9 min read",
+        "excerpt": "How autonomous laundry sorting and kitchen prep robots are solving the hospitality labor shortage.",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTgqKnTlvWyebmokqijwQtkhC_uUnzYwIVm1Q&s",
+        "content": "Measuring the ROI of robotic investment in large resorts..."
+    },
+    {
+        "slug": "experiential-dining-trends-2026",
+        "title": "Eat-ertainment: The Convergence of Fine Dining and Immersive Tech",
+        "category": "F&B",
+        "readTime": "8 min read",
+        "excerpt": "Using projection mapping and scent-tech to elevate the multi-sensory dining experience.",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS1_N2su8shF5SE6zZBqFYBiq-u97UbvwPwVQ&s",
+        "content": "The rise of digital-art-integrated restaurants..."
+    },
+    {
+        "slug": "staff-retention-gamification",
+        "title": "Gamifying the Front Desk: Innovative Staff Retention Tactics",
+        "category": "HR",
+        "readTime": "6 min read",
+        "excerpt": "How internal talent marketplaces and RPG-style career paths are reducing turnover in Gen Z employees.",
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRGpqgG73Q4Aiy5m6oZRi9BS6rknOd2PbO-3A&s",
+        "content": "Incentive structures that go beyond the hourly wage..."
+    },
+    {
+        "slug": "cybersecurity-risks-luxury-hotels",
+        "title": "The Invisible Threat: Cybersecurity in High-End Hospitality",
+        "category": "Technology",
+        "readTime": "14 min read",
+        "excerpt": "Protecting VIP data in an era of connected devices and high-profile social engineering attacks.",
+        "image": "https://www.kdisonline.com/wp-content/uploads/2018/07/The-3-Most-Frequent-Cybersecurity-Threats-Against-Hotels-e1531515645223.jpg",
+        "content": "The protocols necessary for a secure guest network..."
+    },
+   
 ];

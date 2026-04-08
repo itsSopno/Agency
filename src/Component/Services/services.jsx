@@ -1,25 +1,33 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef, useState } from 'react';
+import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, BarChart3, Layout, Code2, Check, PenTool, ShieldCheck, Zap } from 'lucide-react';
+import CheckoutModal from '../UI/CheckoutModal';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const Services = () => {
     const containerRef = useRef(null);
     const gridRef = useRef(null);
+    const [isModalOpen, setIsModalOpen] = useState(false);
+    const [selectedTier, setSelectedTier] = useState(null);
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Entrance animation for header
+    const handleTierSelect = (tier) => {
+        setSelectedTier(tier);
+        setIsModalOpen(true);
+    };
+
+    useGSAP(() => {
+        // Entrance animation for header
             gsap.from(".reveal-text", {
                 y: 80,
                 opacity: 0,
-                duration: 1.4,
-                stagger: 0.15,
+                duration: 0.8,
+                stagger: 0.08,
                 ease: 'expo.out',
-                delay: 0.2
+                delay: 0.1
             });
 
             // Card entrance animations with ScrollTrigger
@@ -28,8 +36,8 @@ export const Services = () => {
                 scale: 0.98,
                 rotationX: 2,
                 opacity: 0,
-                duration: 1.2,
-                stagger: 0.1,
+                duration: 0.8,
+                stagger: 0.05,
                 ease: 'power3.out',
                 scrollTrigger: {
                     trigger: gridRef.current,
@@ -37,10 +45,7 @@ export const Services = () => {
                     toggleActions: "play none none reverse"
                 }
             });
-        }, containerRef);
-
-        return () => ctx.revert();
-    }, []);
+    }, { scope: containerRef });
 
     const pricing = [
         {
@@ -214,11 +219,14 @@ export const Services = () => {
                                         </li>
                                     ))}
                                 </ul>
-                                <button className={`w-full py-5 rounded-2xl font-bold tracking-widest uppercase text-xs transition-all duration-300 ${
-                                    tier.highlighted 
-                                    ? 'bg-[var(--tertiary-container)] text-white hover:bg-sky-500' 
-                                    : 'bg-white border border-slate-200 text-slate-900 hover:bg-slate-50'
-                                }`}>
+                                <button 
+                                    onClick={() => handleTierSelect(tier)}
+                                    className={`w-full py-5 rounded-2xl font-bold tracking-widest uppercase text-xs transition-all duration-300 ${
+                                        tier.highlighted 
+                                        ? 'bg-[var(--tertiary-container)] text-white hover:bg-sky-500' 
+                                        : 'bg-white border border-slate-200 text-slate-900 hover:bg-slate-50'
+                                    }`}
+                                >
                                     Choose {tier.name}
                                 </button>
                             </div>
@@ -249,6 +257,13 @@ export const Services = () => {
                     </div>
                 </div>
             </section>
+
+            {/* Integration of the Checkout Modal */}
+            <CheckoutModal 
+                isOpen={isModalOpen} 
+                onClose={() => setIsModalOpen(false)} 
+                selectedTier={selectedTier} 
+            />
         </div>
     );
 };

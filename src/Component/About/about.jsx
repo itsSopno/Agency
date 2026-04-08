@@ -1,4 +1,5 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useRef } from 'react';
+import { useGSAP } from '@gsap/react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -17,26 +18,25 @@ gsap.registerPlugin(ScrollTrigger);
 export const About = () => {
     const containerRef = useRef(null);
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            // Hero entrance
+    useGSAP(() => {
+        // Hero entrance
             gsap.from(".hero-reveal", {
                 y: 80,
                 opacity: 0,
-                duration: 1.4,
-                stagger: 0.15,
+                duration: 0.8,
+                stagger: 0.08,
                 ease: 'expo.out',
-                delay: 0.2
+                delay: 0.1
             });
 
             // Section reveals with rising effect
             const sections = gsap.utils.toArray('.section-reveal');
             sections.forEach(section => {
                 gsap.from(section, {
-                    y: 60,
+                    y: 40,
                     scale: 0.98,
                     opacity: 0,
-                    duration: 1.2,
+                    duration: 0.8,
                     ease: 'power3.out',
                     scrollTrigger: {
                         trigger: section,
@@ -60,10 +60,7 @@ export const About = () => {
                     }
                 });
             });
-        }, containerRef);
-
-        return () => ctx.revert();
-    }, []);
+    }, { scope: containerRef });
 
     const team = [
         {

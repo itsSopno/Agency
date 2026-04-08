@@ -18,7 +18,7 @@ function App() {
   useEffect(() => {
     // Initialize Lenis with refined parameters
     const lenis = new Lenis({
-      duration: 1.2,
+      duration: 0.7,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: 'vertical',
       gestureOrientation: 'vertical',
@@ -57,24 +57,9 @@ function App() {
         window.scrollTo(0, 0);
     }
     
-    // Kill all active triggers to prevent overlaps
-    ScrollTrigger.getAll().forEach(t => t.kill());
-    
-    // Refresh and recalculate
-    const refresh = () => {
-        ScrollTrigger.refresh();
-    };
-
-    // Multiple refreshes to handle lazy images and content rendering
-    window.addEventListener('load', refresh);
-    const timeout1 = setTimeout(refresh, 100);
-    const timeout2 = setTimeout(refresh, 1000);
-
-    return () => {
-      window.removeEventListener('load', refresh);
-      clearTimeout(timeout1);
-      clearTimeout(timeout2);
-    };
+    // Components will handle their own ScrollTrigger cleanup via useGSAP.
+    // Refresh once strictly if needed
+    ScrollTrigger.refresh();
   }, [location.pathname]);
  
   return (

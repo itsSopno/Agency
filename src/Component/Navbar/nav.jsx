@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
+import { useGSAP } from '@gsap/react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import LanguageSwitcher from '../UI/LanguageSwitcher';
@@ -8,33 +9,29 @@ const Navbar = () => {
   const navRef = useRef(null);
   const menuRef = useRef(null);
 
-  useEffect(() => {
-    const ctx = gsap.context(() => {
+  useGSAP(() => {
       if (isOpen) {
         const tl = gsap.timeline();
         tl.to(menuRef.current, { 
           x: 0, 
-          duration: 0.8, 
+          duration: 0.5, 
           ease: 'expo.out' 
         })
         .from(".mobile-link", {
-          y: 40,
+          y: 30,
           opacity: 0,
-          duration: 0.6,
-          stagger: 0.1,
+          duration: 0.4,
+          stagger: 0.05,
           ease: 'power3.out'
-        }, "-=0.4");
+        }, "-=0.2");
       } else {
         gsap.to(menuRef.current, { 
           x: '100%', 
-          duration: 0.6, 
+          duration: 0.4, 
           ease: 'power3.in' 
         });
       }
-    });
-
-    return () => ctx.revert();
-  }, [isOpen]);
+  }, { dependencies: [isOpen] });
 
   const menuItems = [
     { name: "Services", path: "/services" },

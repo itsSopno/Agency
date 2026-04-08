@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useRef } from 'react';
+import { useGSAP } from '@gsap/react';
 import gsap from 'gsap';
 import { Link } from 'react-router-dom';
 import { Search, ArrowRight, ChevronRight, ChevronLeft } from 'lucide-react';
@@ -7,7 +8,9 @@ import { blogData } from './blogData';
 export const Blog = () => {
     const [searchQuery, setSearchQuery] = useState("");
     const [activeCategory, setActiveCategory] = useState("All Insights");
+    const [currentPage, setCurrentPage] = useState(1);
     const containerRef = useRef(null);
+    const POSTS_PER_PAGE = 6;
 
     const categories = ["All Insights", "Marketing", "Design", "Strategy"];
 
@@ -18,17 +21,19 @@ export const Blog = () => {
         return matchesSearch && matchesCategory;
     });
 
-    useEffect(() => {
-        const ctx = gsap.context(() => {
-            gsap.from(".blog-reveal", {
+    // Reset to page 1 when filters change
+    React.useEffect(() => {
+        setCurrentPage(1);
+    }, [searchQuery, activeCategory]);
+
+    useGSAP(() => {
+        gsap.from(".blog-reveal", {
                 y: 30,
                 opacity: 0,
-                duration: 0.8,
-                stagger: 0.1,
+                duration: 0.6,
+                stagger: 0.05,
                 ease: 'expo.out'
             });
-        }, containerRef);
-        
         // Refresh ScrollTrigger after content changes
         setTimeout(() => {
             if (typeof window !== 'undefined' && window.gsap) {
@@ -36,12 +41,41 @@ export const Blog = () => {
                 if (ScrollTrigger) ScrollTrigger.refresh();
             }
         }, 100);
-
-        return () => ctx.revert();
-    }, [activeCategory, searchQuery]);
+    }, { scope: containerRef, dependencies: [activeCategory, searchQuery, currentPage] });
 
     const featuredPost = filteredPosts.find(p => p.featured) || filteredPosts[0];
-    const remainingPosts = filteredPosts.filter(p => p.slug !== featuredPost?.slug);
+    const allRemainingPosts = filteredPosts.filter(p => p.slug !== featuredPost?.slug);
+
+    const totalPages = Math.ceil(allRemainingPosts.length / POSTS_PER_PAGE);
+    
+    // Slicing remaining posts for the current grid
+    const currentPosts = allRemainingPosts.slice(
+        (currentPage - 1) * POSTS_PER_PAGE,
+        currentPage * POSTS_PER_PAGE
+    );
+
+    const showFeatured = currentPage === 1 && featuredPost;
+
+    const handlePageChange = (page) => {
+        setCurrentPage(page);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    const getPageNumbers = () => {
+        const pages = [];
+        if (totalPages <= 5) {
+            for (let i = 1; i <= totalPages; i++) pages.push(i);
+        } else {
+            if (currentPage <= 3) {
+                pages.push(1, 2, 3, 4, '...', totalPages);
+            } else if (currentPage >= totalPages - 2) {
+                pages.push(1, '...', totalPages - 3, totalPages - 2, totalPages - 1, totalPages);
+            } else {
+                pages.push(1, '...', currentPage - 1, currentPage, currentPage + 1, '...', totalPages);
+            }
+        }
+        return pages;
+    };
 
     return (
         <div ref={containerRef} className="bg-[var(--surface)] min-h-screen pt-32 pb-24 px-6 md:px-10 lg:px-20">
@@ -89,7 +123,7 @@ export const Blog = () => {
                 </section>
 
                 {/* Featured Post */}
-                {featuredPost && (
+                {showFeatured && (
                     <article className="blog-reveal relative grid lg:grid-cols-12 gap-0 mb-20 group overflow-hidden rounded-[3rem] bg-white shadow-ambient border border-ghost">
                         <div className="lg:col-span-7 h-[400px] lg:h-[550px] overflow-hidden">
                             <img 
@@ -123,7 +157,7 @@ export const Blog = () => {
 
                 {/* Blog Grid */}
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 lg:gap-16">
-                    {remainingPosts.map((post) => (
+                    {currentPosts.map((post) => (
                         <article key={post.slug} className="group blog-reveal">
                             <div className="aspect-[4/3] rounded-[2rem] overflow-hidden mb-8 bg-slate-100 shadow-ambient border border-ghost">
                                 <img 
@@ -167,25 +201,42 @@ export const Blog = () => {
                 )}
 
                 {/* Pagination */}
-                {filteredPosts.length > 0 && (
+                {totalPages > 1 && (
                     <nav className="mt-32 flex justify-center blog-reveal">
                         <div className="flex items-center gap-3">
-                            <button className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[var(--surface-container-low)] text-slate-400 hover:bg-[var(--surface-container-highest)] transition-all">
+                            <button 
+                                onClick={() => handlePageChange(currentPage - 1)}
+                                disabled={currentPage === 1}
+                                className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all ${
+                                    currentPage === 1 ? 'bg-transparent text-slate-300 cursor-not-allowed' : 'bg-[var(--surface-container-low)] text-slate-500 hover:bg-[var(--surface-container-highest)]'
+                                }`}
+                            >
                                 <ChevronLeft size={20} />
                             </button>
-                            {[1, 2, 3].map(page => (
-                                <button 
-                                    key={page}
-                                    className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-xs ${
-                                        page === 1 ? "bg-[var(--primary)] text-white shadow-ambient" : "bg-[var(--surface-container-low)] text-slate-500 hover:bg-[var(--surface-container-highest)]"
-                                    }`}
-                                >
-                                    {page}
-                                </button>
+                            
+                            {getPageNumbers().map((page, idx) => (
+                                page === '...' ? (
+                                    <span key={`dots-${idx}`} className="px-3 text-slate-300">...</span>
+                                ) : (
+                                    <button 
+                                        key={page}
+                                        onClick={() => handlePageChange(page)}
+                                        className={`w-12 h-12 rounded-2xl flex items-center justify-center font-black text-xs ${
+                                            currentPage === page ? "bg-[var(--primary)] text-white shadow-ambient" : "bg-[var(--surface-container-low)] text-slate-500 hover:bg-[var(--surface-container-highest)]"
+                                        }`}
+                                    >
+                                        {page}
+                                    </button>
+                                )
                             ))}
-                            <span className="px-3 text-slate-300">...</span>
-                            <button className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[var(--surface-container-low)] text-slate-500 hover:bg-[var(--surface-container-highest)] font-black text-xs">12</button>
-                            <button className="w-12 h-12 rounded-2xl flex items-center justify-center bg-[var(--surface-container-low)] text-slate-400 hover:bg-[var(--surface-container-highest)] transition-all">
+
+                            <button 
+                                onClick={() => handlePageChange(currentPage + 1)}
+                                disabled={currentPage === totalPages}
+                                className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all ${
+                                    currentPage === totalPages ? 'bg-transparent text-slate-300 cursor-not-allowed' : 'bg-[var(--surface-container-low)] text-slate-500 hover:bg-[var(--surface-container-highest)]'
+                                }`}
+                            >
                                 <ChevronRight size={20} />
                             </button>
                         </div>
